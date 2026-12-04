@@ -89,7 +89,7 @@ class VoteSongNotificationHelper(
         job = scope.launchWithDefaults("Vote Song Notifications") {
             event.songs.asReversed()
                 .map { Pair(it, async { fetchImage(it) }) }
-                .forEach { (song, bitmap) ->
+                .forEach { [song, bitmap] ->
                     showSongNotification(station, event, song, bitmap.await())
                 }
             showSummaryNotification(station, event)

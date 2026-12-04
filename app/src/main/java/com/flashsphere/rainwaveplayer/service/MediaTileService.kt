@@ -119,7 +119,7 @@ class MediaTileService : TileService() {
                 notificationManager.notify(NOTIFICATION_ID, notification)
             }
             ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, FOREGROUND_SERVICE_TYPE)
-        }
+        }.onFailure { Timber.e(it) }
 
         // requesting audio focus
         val audioFocusManager = AudioFocusManager(this) {}

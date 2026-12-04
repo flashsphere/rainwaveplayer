@@ -710,7 +710,7 @@ class SettingsActivity : BaseActivity() {
             val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
             intent.data = "package:${packageName}".toUri()
             startActivity(intent)
-        }
+        }.onFailure { Timber.e(it) }
     }
 
     private fun openAutoSongVoteRules() {

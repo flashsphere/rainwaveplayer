@@ -96,7 +96,7 @@ private fun AutoVoteRulesScreen(
     onBackClick: () -> Unit,
     onAdd: (Rule) -> Unit,
     onEdit: (Rule, List<Condition>) -> Unit,
-    onDelete: (rule: Rule, index: Int) -> Boolean,
+    onDelete: (rule: Rule, index: Int) -> Unit,
     onReorderItem: (fromIndex: Int, toIndex: Int) -> Unit,
     onReorder: () -> Unit,
 ) {
@@ -208,7 +208,7 @@ private fun RuleItem(
     rule: Rule,
     onEdit: () -> Unit,
     onReorder: () -> Unit,
-    onDelete: (rule: Rule, index: Int) -> Boolean,
+    onDelete: (rule: Rule, index: Int) -> Unit,
 ) {
     val haptics = LocalHapticFeedback.current
 
@@ -324,7 +324,7 @@ private fun AutoVoteScreenPreview() {
             onBackClick = {},
             onAdd = {},
             onEdit = { _, _ -> },
-            onDelete = { _, _ -> true },
+            onDelete = { _, _ -> },
             onReorderItem = { _, _ -> },
             onReorder = {},
         )
@@ -341,7 +341,7 @@ private fun AutoVoteScreenNoRulesPreview() {
             onBackClick = {},
             onAdd = {},
             onEdit = { _, _ -> },
-            onDelete = { _, _ -> true },
+            onDelete = { _, _ -> },
             onReorderItem = { _, _ -> },
             onReorder = {},
         )

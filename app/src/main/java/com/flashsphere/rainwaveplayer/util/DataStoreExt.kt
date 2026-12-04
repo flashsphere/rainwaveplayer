@@ -94,7 +94,7 @@ fun <T> DataStore<Preferences>.updateBlocking(key: PreferenceKey<T>, value: T) {
                 it[key.key] = value
             }
         }
-    }
+    }.onFailure { Timber.e(it) }
 }
 
 fun DataStore<Preferences>.updateBlocking(block: (preferences: MutablePreferences) -> Unit) {
@@ -102,7 +102,7 @@ fun DataStore<Preferences>.updateBlocking(block: (preferences: MutablePreference
         runBlocking {
             edit { block(it) }
         }
-    }
+    }.onFailure { Timber.e(it) }
 }
 
 suspend fun DataStore<Preferences>.remove(vararg keys: PreferenceKey<*>) {
@@ -118,5 +118,5 @@ fun DataStore<Preferences>.removeBlocking(vararg keys: PreferenceKey<*>) {
         runBlocking {
             remove(*keys)
         }
-    }
+    }.onFailure { Timber.e(it) }
 }

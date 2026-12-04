@@ -16,12 +16,11 @@ import javax.net.ssl.SSLPeerUnverifiedException
 
 object ErrorUtils {
     private fun <T : HasResponseResult<*>> extractResponseResult(e: HttpException, converter: Converter<ResponseBody, T>): ResponseResult? {
-        runCatching {
+        return runCatching {
             e.response()?.errorBody()?.use { responseBody ->
-                return converter.convert(responseBody)?.result
+                converter.convert(responseBody)?.result
             }
-        }
-        return null
+        }.getOrNull()
     }
 
     fun <T : HasResponseResult<*>> extractError(e: Throwable, converter: Converter<ResponseBody, T>?): OperationError {

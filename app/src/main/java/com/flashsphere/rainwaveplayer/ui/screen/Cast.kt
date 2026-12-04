@@ -49,6 +49,7 @@ import com.flashsphere.rainwaveplayer.ui.Tooltip
 import com.flashsphere.rainwaveplayer.ui.theme.AppTypography
 import com.google.android.gms.cast.framework.CastButtonFactory
 import kotlinx.coroutines.flow.MutableStateFlow
+import timber.log.Timber
 import kotlin.math.min
 
 @Composable
@@ -126,7 +127,7 @@ private fun CastButtonSdk37() {
                                 Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                                 "package:${activity.packageName}".toUri()
                             ))
-                        }
+                        }.onFailure { Timber.e(it) }
                     }
                 }
             }

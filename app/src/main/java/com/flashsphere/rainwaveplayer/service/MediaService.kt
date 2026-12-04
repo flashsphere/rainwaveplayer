@@ -619,6 +619,8 @@ class MediaService : MediaBrowserServiceCompat(), Playback.Callback, LifecycleOw
                 }
             }.mapCatching {
                 voteSongNotificationHelper.showNotifications(station, event)
+            }.onFailure {
+                Timber.e(it)
             }
         }
     }
@@ -875,6 +877,7 @@ class MediaService : MediaBrowserServiceCompat(), Playback.Callback, LifecycleOw
 
         fun pause(context: Context) {
             runCatching { context.startService(getPauseIntent(context)) }
+                .onFailure { Timber.e(it) }
         }
 
         fun getStopIntent(context: Context): Intent {

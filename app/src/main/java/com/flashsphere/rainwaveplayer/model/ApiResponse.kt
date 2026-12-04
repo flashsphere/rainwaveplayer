@@ -58,10 +58,9 @@ private fun <T : HasResponseResult<*>> extractResponseResult(
     e: HttpException,
     converter: Converter<ResponseBody, T>
 ): ResponseResult? {
-    runCatching {
+    return runCatching {
         e.response()?.errorBody()?.use { responseBody ->
-            return converter.convert(responseBody)?.result
+            converter.convert(responseBody)?.result
         }
-    }
-    return null
+    }.getOrNull()
 }
