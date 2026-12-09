@@ -131,7 +131,7 @@ class MainActivity : BaseActivity() {
 
     private fun subscribeToStationsScreenState() {
         mainViewModel.stationsScreenState
-            .onEach { (_, _, error) ->
+            .onEach { [_, _, error] ->
                 if (error != null && error.type == OperationError.Unauthorized) {
                     showUnauthorized(error.message!!)
                 }

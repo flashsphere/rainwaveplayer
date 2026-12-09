@@ -88,7 +88,7 @@ object AlbumSerializer : KSerializer<Album> {
         var highestCount = 0
         val aggregated = hashMapOf<Int, Int>().withDefault { 0 }
 
-        surrogate.rating_histogram.forEach { (ratingStr, count) ->
+        surrogate.rating_histogram.forEach { [ratingStr, count] ->
             val rating = ratingStr.toBigDecimalOrNull() ?: return@forEach
 
             val ratingInt = rating.toInt()

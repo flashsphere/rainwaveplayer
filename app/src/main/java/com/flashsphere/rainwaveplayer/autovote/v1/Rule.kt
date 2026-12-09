@@ -29,7 +29,7 @@ data class Rule(
                     emptyMap()
                 } else {
                     HashMap<Song, Int>().also { resultMap ->
-                        acc.forEach { (k, v) ->
+                        acc.forEach { [k, v] ->
                             map[k]?.let { weight ->
                                 resultMap[k] = v + weight
                             }
@@ -37,7 +37,7 @@ data class Rule(
                     }
                 }
             }
-            ?.maxByOrNull { (_, v) -> v }
+            ?.maxByOrNull { [_, v] -> v }
             ?.key
     }
 
@@ -147,7 +147,7 @@ data class RatingCondition(
             .mapIndexed { index, rating -> rating to index + 1 }
             .toMap(HashMap())
 
-        return filteredSongs.mapValues { (_, v) ->
+        return filteredSongs.mapValues { [_, v] ->
             weights.getOrDefault(v, 0)
         }
     }

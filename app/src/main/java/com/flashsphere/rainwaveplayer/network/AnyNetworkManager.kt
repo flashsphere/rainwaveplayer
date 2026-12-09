@@ -157,7 +157,7 @@ class AnyNetworkManager(
 
         Timber.tag(TAG).d("%d available networks", availableNetworks.size)
 
-        val selectedNetwork = availableNetworks.minByOrNull { (_, capabilities) ->
+        val selectedNetwork = availableNetworks.minByOrNull { [_, capabilities] ->
             TRANSPORT_PRIORITY.indexOfFirst { capabilities.hasTransport(it) }
         }?.key
 
