@@ -31,8 +31,8 @@ import androidx.compose.ui.window.DialogProperties
 import com.flashsphere.rainwaveplayer.R
 import com.flashsphere.rainwaveplayer.ui.alertdialog.CustomAlertDialog
 import com.flashsphere.rainwaveplayer.ui.theme.AppTypography
+import com.flashsphere.rainwaveplayer.view.helper.SleepTimerDelegate.Companion.formatSleepTimerEndTimeMillis
 import java.time.ZonedDateTime
-import java.util.Date
 
 @Composable
 fun SleepTimerDialog(
@@ -153,9 +153,10 @@ private fun SavedSleepTimer(
     onOkClick: () -> Unit,
 ) {
     val context = LocalContext.current
-    val sleepTimer = Date(sleepTimerEndTimeMillis)
-    val formattedSleepTimerDate = DateFormat.getDateFormat(context).format(sleepTimer)
-    val formattedSleepTimerTime = DateFormat.getTimeFormat(context).format(sleepTimer)
+
+    val formattedSleepTimerDateTime = remember(sleepTimerEndTimeMillis) {
+        formatSleepTimerEndTimeMillis(context, sleepTimerEndTimeMillis)
+    }
 
     CustomAlertDialog(
         onDismissRequest = onDismissRequest,
@@ -163,7 +164,7 @@ private fun SavedSleepTimer(
             Text(text = stringResource(id = R.string.sleep_timer))
         },
         content = {
-            Text(text = stringResource(id = R.string.sleep_timer_stop, formattedSleepTimerDate, formattedSleepTimerTime),
+            Text(text = stringResource(id = R.string.sleep_timer_stop, formattedSleepTimerDateTime),
                 modifier = Modifier.padding(bottom = 16.dp))
         },
         buttons = {

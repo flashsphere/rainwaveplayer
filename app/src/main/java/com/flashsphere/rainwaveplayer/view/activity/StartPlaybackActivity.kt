@@ -4,16 +4,15 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.text.format.DateFormat
 import android.widget.Toast
 import com.flashsphere.rainwaveplayer.R
 import com.flashsphere.rainwaveplayer.service.MediaService
 import com.flashsphere.rainwaveplayer.util.PendingIntentUtils
 import com.flashsphere.rainwaveplayer.view.helper.SleepTimerDelegate
+import com.flashsphere.rainwaveplayer.view.helper.SleepTimerDelegate.Companion.formatSleepTimerEndTimeMillis
 import dagger.hilt.android.AndroidEntryPoint
 import jakarta.inject.Inject
 import java.time.Duration
-import java.util.Date
 
 @AndroidEntryPoint
 class StartPlaybackActivity : BaseActivity() {
@@ -56,11 +55,8 @@ class StartPlaybackActivity : BaseActivity() {
         sleepTimerDelegate.removeSleepTimer()
         val endTimeMillis = sleepTimerDelegate.createSleepTimer(duration)
 
-        val formattedSleepTimer = Date(endTimeMillis).let {
-            getString(R.string.sleep_timer_stop,
-                DateFormat.getDateFormat(this).format(it),
-                DateFormat.getTimeFormat(this).format(it))
-        }
+        val formattedSleepTimer = getString(R.string.sleep_timer_stop,
+            formatSleepTimerEndTimeMillis(this, endTimeMillis))
         Toast.makeText(this, formattedSleepTimer, Toast.LENGTH_LONG).show()
     }
 

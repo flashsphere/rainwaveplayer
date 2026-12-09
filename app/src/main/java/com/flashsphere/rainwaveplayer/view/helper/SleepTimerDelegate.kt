@@ -1,6 +1,7 @@
 package com.flashsphere.rainwaveplayer.view.helper
 
-import androidx.compose.runtime.mutableStateOf
+import android.content.Context
+import android.text.format.DateUtils
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import com.flashsphere.rainwaveplayer.coroutine.launchWithDefaults
@@ -29,8 +30,6 @@ class SleepTimerDelegate @Inject constructor(
     private val playbackManager: PlaybackManager,
     coroutineDispatchers: CoroutineDispatchers,
 ) {
-    val showState = mutableStateOf(false)
-
     init {
         coroutineDispatchers.scope.launchWithDefaults("Sleep timer flow") {
             dataStore.getFlow(SLEEP_TIMER_MILLIS)
@@ -92,5 +91,18 @@ class SleepTimerDelegate @Inject constructor(
 
     fun removeSleepTimer() {
         dataStore.removeBlocking(SLEEP_TIMER_MILLIS)
+    }
+
+    companion object {
+        fun formatSleepTimerEndTimeMillis(context: Context, epochMillis: Long): String {
+            val flags = if (DateUtils.isToday(epochMillis)) {
+                DateUtils.FORMAT_SHOW_TIME
+            } else {
+                DateUtils.FORMAT_SHOW_DATE or
+                    DateUtils.FORMAT_ABBREV_MONTH or
+                    DateUtils.FORMAT_SHOW_TIME
+            }
+            return DateUtils.formatDateTime(context, epochMillis, flags)
+        }
     }
 }

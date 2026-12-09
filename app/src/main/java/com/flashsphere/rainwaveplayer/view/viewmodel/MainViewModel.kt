@@ -1,6 +1,7 @@
 package com.flashsphere.rainwaveplayer.view.viewmodel
 
 import android.content.Context
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -98,7 +99,7 @@ class MainViewModel @Inject constructor(
     val playbackState: StateFlow<MediaPlayerStatus>
         field = MutableStateFlow(mediaPlayerStateObserver.currentState)
 
-    val showSleepTimer = sleepTimerDelegate.showState
+    val showSleepTimer = mutableStateOf(false)
 
     val restoredFromBlockStore: StateFlow<Boolean>
         field = MutableStateFlow(false)
