@@ -6,6 +6,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
+import android.os.Bundle
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationCompat.GROUP_ALERT_SUMMARY
 import androidx.core.app.NotificationManagerCompat
@@ -13,9 +14,6 @@ import androidx.core.content.ContextCompat
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.media.app.NotificationCompat.MediaStyle
-import coil3.imageLoader
-import coil3.request.ImageRequest
-import coil3.toBitmap
 import com.flashsphere.rainwaveplayer.R
 import com.flashsphere.rainwaveplayer.coroutine.launchWithDefaults
 import com.flashsphere.rainwaveplayer.model.event.Event
@@ -23,6 +21,7 @@ import com.flashsphere.rainwaveplayer.model.song.Song
 import com.flashsphere.rainwaveplayer.model.station.Station
 import com.flashsphere.rainwaveplayer.receiver.VoteSongIntentHandler
 import com.flashsphere.rainwaveplayer.repository.UserRepository
+import com.flashsphere.rainwaveplayer.util.ImageLoaderHelper.fetchImage
 import com.flashsphere.rainwaveplayer.util.JobUtils.cancel
 import com.flashsphere.rainwaveplayer.util.PendingIntentUtils
 import com.flashsphere.rainwaveplayer.util.PreferencesKeys
@@ -57,6 +56,9 @@ class VoteSongNotificationHelper(
             .setContentIntent(createNotificationContentIntent(station))
             .setGroup(VOTE_SONG_GROUP)
             .setGroupAlertBehavior(GROUP_ALERT_SUMMARY)
+            .addExtras(Bundle().apply {
+                putBoolean(NotificationCompat.EXTRA_PREFER_SMALL_ICON, true)
+            })
     }
 
     private fun createNotificationContentIntent(station: Station): PendingIntent {
@@ -85,10 +87,15 @@ class VoteSongNotificationHelper(
             return
         }
 
+        val targetSizePx = minOf(
+            context.resources.getDimensionPixelSize(android.R.dimen.notification_large_icon_width),
+            context.resources.getDimensionPixelSize(android.R.dimen.notification_large_icon_height)
+        )
+
         cancel(job)
         job = scope.launchWithDefaults("Vote Song Notifications") {
             event.songs.asReversed()
-                .map { Pair(it, async { fetchImage(it) }) }
+                .map { Pair(it, async { fetchImage(context, it, targetSizePx) }) }
                 .forEach { [song, bitmap] ->
                     showSongNotification(station, event, song, bitmap.await())
                 }
@@ -112,20 +119,6 @@ class VoteSongNotificationHelper(
             .setGroupSummary(true)
             .build()
         postNotification(event.id, summaryNotification)
-    }
-
-    private suspend fun fetchImage(song: Song): Bitmap? {
-        var bitmap: Bitmap? = null
-        context.imageLoader.execute(ImageRequest.Builder(context)
-            .data(song.getAlbumCoverUrl())
-            .target(
-                onStart = {},
-                onSuccess = { result -> bitmap = result.toBitmap() },
-                onError = {}
-            )
-            .build())
-
-        return bitmap
     }
 
     private fun showSongNotification(station: Station, event: Event, song: Song, bitmap: Bitmap?) {

@@ -5,7 +5,6 @@ import android.app.Notification
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.Bitmap
 import android.os.Binder
 import android.os.Bundle
 import android.os.Handler
@@ -30,9 +29,6 @@ import androidx.media.utils.MediaConstants.DESCRIPTION_EXTRAS_KEY_CONTENT_STYLE_
 import androidx.media.utils.MediaConstants.DESCRIPTION_EXTRAS_KEY_CONTENT_STYLE_PLAYABLE
 import androidx.media.utils.MediaConstants.DESCRIPTION_EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM
 import androidx.media.utils.MediaConstants.DESCRIPTION_EXTRAS_VALUE_CONTENT_STYLE_LIST_ITEM
-import coil3.imageLoader
-import coil3.request.ImageRequest
-import coil3.toBitmap
 import com.flashsphere.rainwaveplayer.R
 import com.flashsphere.rainwaveplayer.autovote.v1.RuleParams
 import com.flashsphere.rainwaveplayer.cast.CastReceiverContextHolder
@@ -46,7 +42,6 @@ import com.flashsphere.rainwaveplayer.media.MediaNotificationHelper.Companion.FO
 import com.flashsphere.rainwaveplayer.media.MediaNotificationHelper.Companion.NOTIFICATION_ID
 import com.flashsphere.rainwaveplayer.media.MediaSessionHelper
 import com.flashsphere.rainwaveplayer.media.VoteSongNotificationHelper
-import com.flashsphere.rainwaveplayer.model.song.Song
 import com.flashsphere.rainwaveplayer.model.station.Station
 import com.flashsphere.rainwaveplayer.model.stationInfo.InfoErrorResponse
 import com.flashsphere.rainwaveplayer.model.stationInfo.InfoResponse
@@ -62,6 +57,7 @@ import com.flashsphere.rainwaveplayer.util.BlockStoreManager
 import com.flashsphere.rainwaveplayer.util.CoroutineDispatchers
 import com.flashsphere.rainwaveplayer.util.ErrorUtils
 import com.flashsphere.rainwaveplayer.util.ErrorUtils.isRetryable
+import com.flashsphere.rainwaveplayer.util.ImageLoaderHelper.fetchImage
 import com.flashsphere.rainwaveplayer.util.IntentUtils
 import com.flashsphere.rainwaveplayer.util.JobUtils.cancel
 import com.flashsphere.rainwaveplayer.util.OperationError
@@ -625,24 +621,11 @@ class MediaService : MediaBrowserServiceCompat(), Playback.Callback, LifecycleOw
         }
     }
 
-    private suspend fun fetchImage(song: Song): Bitmap? {
-        var bitmap: Bitmap? = null
-        imageLoader.execute(ImageRequest.Builder(this)
-            .data(song.getAlbumCoverUrl())
-            .target(
-                onStart = {},
-                onSuccess = { result -> bitmap = result.toBitmap() },
-                onError = {}
-            )
-            .build())
-
-        return bitmap
-    }
-
     private suspend fun showNotification(station: Station, result: InfoResponse) {
         val song = result.getCurrentSong()
 
-        val bitmap = fetchImage(song)
+        val albumArtSizePx = resources.getDimensionPixelSize(R.dimen.notification_album_art_size)
+        val bitmap = fetchImage(this, song, albumArtSizePx)
         if (bitmap != null) {
             startForegroundService(mediaNotificationHelper.createSongNotification(station, song, bitmap))
             mediaSessionHelper.setPlayingState(station, result, bitmap)

@@ -1,2 +1,3 @@
 <resources>
+    <dimen name="notification_album_art_size">320dp</dimen>
 </resources>
