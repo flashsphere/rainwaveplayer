@@ -5,6 +5,13 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.lifecycle.ProcessLifecycleOwner
+import coil3.ImageLoader
+import coil3.annotation.ExperimentalCoilApi
+import coil3.disk.DiskCache
+import coil3.disk.directory
+import coil3.network.cachecontrol.CacheControlCacheStrategy
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import coil3.svg.SvgDecoder
 import com.flashsphere.rainwaveplayer.BuildConfig
 import com.flashsphere.rainwaveplayer.coroutine.coroutineExceptionHandler
 import com.flashsphere.rainwaveplayer.model.stationInfo.InfoErrorResponse
@@ -143,5 +150,28 @@ object ApplicationModule {
         }.apply {
             ProcessLifecycleOwner.get().lifecycle.addObserver(this)
         }
+    }
+
+    @OptIn(ExperimentalCoilApi::class)
+    @Provides
+    @Singleton
+    fun provideImageLoader(
+        context: Context,
+        okHttpClient: OkHttpClient,
+    ): ImageLoader {
+        return ImageLoader.Builder(context)
+            .components {
+                add(OkHttpNetworkFetcherFactory(
+                    callFactory = { okHttpClient },
+                    cacheStrategy = { CacheControlCacheStrategy() })
+                )
+                add(SvgDecoder.Factory())
+            }
+            .diskCache {
+                DiskCache.Builder()
+                    .directory(context.cacheDir.resolve("image_cache"))
+                    .maximumMaxSizeBytes(52428800).build()
+            }
+            .build()
     }
 }

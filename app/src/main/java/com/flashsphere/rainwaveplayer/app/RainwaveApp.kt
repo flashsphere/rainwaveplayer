@@ -8,11 +8,6 @@ import androidx.datastore.preferences.core.Preferences
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
-import coil3.annotation.ExperimentalCoilApi
-import coil3.disk.DiskCache
-import coil3.network.cachecontrol.CacheControlCacheStrategy
-import coil3.network.okhttp.OkHttpNetworkFetcherFactory
-import coil3.svg.SvgDecoder
 import com.flashsphere.rainwaveplayer.BuildConfig
 import com.flashsphere.rainwaveplayer.flow.MediaPlayerStateObserver
 import com.flashsphere.rainwaveplayer.media.NotificationChannelHelper
@@ -25,8 +20,6 @@ import dagger.hilt.android.HiltAndroidApp
 import jakarta.inject.Inject
 import kotlinx.coroutines.DEBUG_PROPERTY_NAME
 import kotlinx.coroutines.DEBUG_PROPERTY_VALUE_ON
-import okhttp3.OkHttpClient
-import okio.Path.Companion.toOkioPath
 import timber.log.Timber
 import timber.log.Timber.DebugTree
 
@@ -43,7 +36,7 @@ class RainwaveApp : Application(), SingletonImageLoader.Factory {
     lateinit var coroutineDispatchers: CoroutineDispatchers
 
     @Inject
-    lateinit var okHttpClient: OkHttpClient
+    lateinit var imageLoader: ImageLoader
 
     @Inject
     lateinit var mediaPlayerStateObserver: MediaPlayerStateObserver
@@ -83,19 +76,7 @@ class RainwaveApp : Application(), SingletonImageLoader.Factory {
         }
     }
 
-    @OptIn(ExperimentalCoilApi::class)
     override fun newImageLoader(context: PlatformContext): ImageLoader {
-        return ImageLoader.Builder(this)
-            .components {
-                add(OkHttpNetworkFetcherFactory(
-                    callFactory = { okHttpClient },
-                    cacheStrategy = { CacheControlCacheStrategy() })
-                )
-                add(SvgDecoder.Factory())
-            }
-            .diskCache(DiskCache.Builder()
-                .directory(cacheDir.resolve("image_cache").toOkioPath())
-                .maxSizeBytes(52428800).build())
-            .build()
+        return imageLoader
     }
 }
