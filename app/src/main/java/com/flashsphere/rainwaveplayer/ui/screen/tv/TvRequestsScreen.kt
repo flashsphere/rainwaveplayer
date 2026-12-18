@@ -4,6 +4,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -25,6 +26,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.toMutableStateList
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.painter.Painter
@@ -179,15 +181,17 @@ private fun TvRequestsScreen(
     onRefreshClick: () -> Unit,
     selectedRequest: MutableState<SelectedRequest?>,
 ) {
+    val requests = screenState.requests?.toList()
+
     Surface {
-        if (screenState.loading && screenState.requests == null) {
+        if (screenState.loading && requests == null) {
             TvLoading()
         } else if (screenState.error != null) {
             TvErrorWithRetry(
                 text = stringResource(R.string.error_connection),
                 onRetry = onRetry,
             )
-        } else if (screenState.requests != null && screenState.user != null) {
+        } else if (requests != null && screenState.user != null) {
             val animatedBackgroundColor by animateColorAsState(
                 if (screenState.user.requestsPaused)
                     colorResource(R.color.suspended)
@@ -221,7 +225,7 @@ private fun TvRequestsScreen(
                     )
                 }
                 itemsIndexed(
-                    items = screenState.requests,
+                    items = requests,
                     key = { _, item -> item.songId },
                     contentType = { _, _ -> "request" }
                 ) { i, item ->
@@ -231,6 +235,12 @@ private fun TvRequestsScreen(
                         item = item,
                         onClick = { selectedRequest.value = SelectedRequest(item, i) },
                     )
+                }
+            }
+
+            if (requests.isEmpty()) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text(stringResource(R.string.no_requests))
                 }
             }
         }
