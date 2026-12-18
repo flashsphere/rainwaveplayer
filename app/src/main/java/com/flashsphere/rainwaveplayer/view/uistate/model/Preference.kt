@@ -1,7 +1,6 @@
 package com.flashsphere.rainwaveplayer.view.uistate.model
 
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.snapshotFlow
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -46,7 +45,6 @@ abstract class PreferenceItem<T>(
     }
 }
 
-@Immutable
 class CheckBoxPreferenceItem(
     scope: CoroutineScope,
     dataStore: DataStore<Preferences>,
@@ -59,7 +57,6 @@ class CheckBoxPreferenceItem(
     val option get() = options.find { it.value == state.value }
 }
 
-@Immutable
 class ListPreferenceItem(
     scope: CoroutineScope,
     dataStore: DataStore<Preferences>,
@@ -71,7 +68,6 @@ class ListPreferenceItem(
     override val type: PreferenceType = PreferenceType.List
 }
 
-@Immutable
 abstract class TextPreferenceItem<T>(
     scope: CoroutineScope,
     dataStore: DataStore<Preferences>,
@@ -100,7 +96,6 @@ abstract class TextPreferenceItem<T>(
     }
 }
 
-@Immutable
 class FloatPreferenceItem(
     scope: CoroutineScope,
     dataStore: DataStore<Preferences>,
@@ -117,7 +112,6 @@ class FloatPreferenceItem(
     override val type: PreferenceType = PreferenceType.Text
 }
 
-@Immutable
 class BasicPreferenceItem(
     override val title: String,
     val summary: String,
@@ -126,14 +120,12 @@ class BasicPreferenceItem(
     override val type: PreferenceType = PreferenceType.Basic
 }
 
-@Immutable
 class PreferenceItemValue<T>(
     val value: T,
     val label: String,
     val summary: String = label,
 )
 
-@Immutable
 class PreferenceCategoryItem(
     override val title: String
 ): Preference {

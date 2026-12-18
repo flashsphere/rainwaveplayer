@@ -1,11 +1,9 @@
 package com.flashsphere.rainwaveplayer.view.uistate.model
 
 import android.os.Parcelable
-import androidx.compose.runtime.Immutable
 import com.flashsphere.rainwaveplayer.model.user.User
 import kotlinx.parcelize.Parcelize
 
-@Immutable
 @Parcelize
 class UserState(
     val id: Int,

@@ -1,11 +1,9 @@
 package com.flashsphere.rainwaveplayer.view.uistate.model
 
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import com.flashsphere.rainwaveplayer.model.category.Category
 
-@Immutable
 class CategoryState(
     override val id: Int,
     override val name: String,

@@ -3,7 +3,6 @@ package com.flashsphere.rainwaveplayer.view.uistate.event
 import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.runtime.Immutable
 import com.flashsphere.rainwaveplayer.R
 import com.flashsphere.rainwaveplayer.ui.SnackbarState
 import com.flashsphere.rainwaveplayer.ui.SnackbarStateData
@@ -31,7 +30,6 @@ object UserNotLoggedInEvent : SnackbarEvent {
     )
 }
 
-@Immutable
 class RequestSongSuccessEvent(
     val song: SongState,
 ): SnackbarEvent {
@@ -44,7 +42,6 @@ class RequestSongSuccessEvent(
     )
 }
 
-@Immutable
 class RequestSongErrorEvent(
     val song: SongState,
     val error: OperationError,
@@ -59,7 +56,6 @@ class RequestSongErrorEvent(
     )
 }
 
-@Immutable
 class FaveSongErrorEvent(
     val songId: Int,
     val favorite: Boolean,
@@ -79,7 +75,6 @@ class FaveSongErrorEvent(
     )
 }
 
-@Immutable
 class FaveAlbumErrorEvent(
     val album: AlbumState,
     val error: OperationError,
@@ -98,7 +93,6 @@ class FaveAlbumErrorEvent(
     )
 }
 
-@Immutable
 class RequestErrorEvent(
     val error: OperationError,
     val retry: (() -> Unit),
@@ -113,7 +107,6 @@ class RequestErrorEvent(
     )
 }
 
-@Immutable
 class VoteSongErrorEvent(
     val error: OperationError,
     val retry: (() -> Unit),
@@ -127,7 +120,6 @@ class VoteSongErrorEvent(
     )
 }
 
-@Immutable
 class RateSongSuccessEvent(
     val message: String?
 ) : SnackbarEvent {
@@ -140,7 +132,6 @@ class RateSongSuccessEvent(
     )
 }
 
-@Immutable
 class RateSongErrorEvent(
     val error: OperationError,
     val retry: (() -> Unit),
@@ -154,7 +145,6 @@ class RateSongErrorEvent(
     )
 }
 
-@Immutable
 class MessageEvent(
     val message: String,
     val retry: (() -> Unit)? = null,

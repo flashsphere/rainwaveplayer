@@ -1,7 +1,6 @@
 package com.flashsphere.rainwaveplayer.view.uistate.model
 
 import android.content.Context
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.mutableStateListOf
 import com.flashsphere.rainwaveplayer.R
 import com.flashsphere.rainwaveplayer.model.event.Event
@@ -10,7 +9,6 @@ import com.flashsphere.rainwaveplayer.model.stationInfo.InfoResponse
 import com.flashsphere.rainwaveplayer.util.getTimeRemaining
 import kotlin.time.Duration
 
-@Immutable
 class StationInfo(
     val currentEventId: Int,
     val previouslyPlayed: PreviouslyPlayed,
@@ -89,19 +87,16 @@ interface StationInfoSongItem : StationInfoItem {
     val data: StationInfoSongData
 }
 
-@Immutable
 class PreviouslyPlayed(
     val header: PreviouslyPlayedHeaderItem,
     val items: List<PreviouslyPlayedSongItem>,
 )
 
-@Immutable
 class PreviouslyPlayedHeaderItem: StationInfoHeaderItem {
     override val contentType: String = "previously-played-header"
     override val key: String = "previously-played-header"
 }
 
-@Immutable
 class PreviouslyPlayedSongItem(
     override val eventId: Int,
     override val data: StationInfoSongData,
@@ -110,13 +105,11 @@ class PreviouslyPlayedSongItem(
     override val key: String = "song-${data.song.id}"
 }
 
-@Immutable
 class NowPlaying(
     val header: NowPlayingHeaderItem,
     val item: NowPlayingSongItem,
 )
 
-@Immutable
 class NowPlayingHeaderItem(
     val eventId: Int,
     val eventName: String,
@@ -134,7 +127,6 @@ class NowPlayingHeaderItem(
     )
 }
 
-@Immutable
 class NowPlayingSongItem(
     override val eventId: Int,
     override val data: StationInfoSongData,
@@ -156,13 +148,11 @@ class NowPlayingSongItem(
     }
 }
 
-@Immutable
 class ComingUp(
     val header: ComingUpHeaderItem,
     val items: List<ComingUpSongItem>,
 )
 
-@Immutable
 class ComingUpHeaderItem(
     val eventId: Int,
     val eventName: String,
@@ -194,7 +184,6 @@ class ComingUpHeaderItem(
     }
 }
 
-@Immutable
 class ComingUpSongItem(
     override val eventId: Int,
     override val data: StationInfoSongData,
@@ -208,7 +197,6 @@ class ComingUpSongItem(
     )
 }
 
-@Immutable
 class StationInfoSongData(
     val song: SongState,
     val album: AlbumState,

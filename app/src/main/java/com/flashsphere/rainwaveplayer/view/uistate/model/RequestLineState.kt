@@ -1,9 +1,7 @@
 package com.flashsphere.rainwaveplayer.view.uistate.model
 
-import androidx.compose.runtime.Immutable
 import com.flashsphere.rainwaveplayer.model.requestLine.RequestLine
 
-@Immutable
 class RequestLineState(
     val userId: Int,
     val username: String,

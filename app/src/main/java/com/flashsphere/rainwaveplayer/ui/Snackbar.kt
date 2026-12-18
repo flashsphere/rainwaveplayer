@@ -6,7 +6,6 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -110,13 +109,11 @@ enum class SnackbarStateType {
     Show, Dismiss
 }
 
-@Immutable
 class SnackbarState(
     val type: SnackbarStateType,
     val data: SnackbarStateData? = null,
 )
 
-@Immutable
 class SnackbarStateData(
     val message: String,
     val duration: SnackbarDuration,

@@ -1,10 +1,8 @@
 package com.flashsphere.rainwaveplayer.view.uistate.model
 
-import androidx.compose.runtime.Immutable
 import com.flashsphere.rainwaveplayer.model.album.Album
 import com.flashsphere.rainwaveplayer.model.station.Station
 
-@Immutable
 class ArtistAlbumState(
     val stationId: Int,
     val stationName: String,

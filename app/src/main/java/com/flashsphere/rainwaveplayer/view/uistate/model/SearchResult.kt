@@ -1,10 +1,8 @@
 package com.flashsphere.rainwaveplayer.view.uistate.model
 
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import com.flashsphere.rainwaveplayer.model.song.Song
 
-@Immutable
 class SearchResult(
     val message: String? = null,
     val items: SnapshotStateList<SearchItem>? = null,
@@ -27,7 +25,6 @@ object SongSearchHeaderItem : SearchHeaderItem {
     override val key: String = "song-header"
 }
 
-@Immutable
 class SearchSongItem(
     val song: SongState,
 ) : SearchItem {

@@ -3,7 +3,6 @@ package com.flashsphere.rainwaveplayer.ui
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.runtime.Immutable
 import com.flashsphere.rainwaveplayer.R
 
 interface Fave {
@@ -21,7 +20,6 @@ interface Fave {
     val contentDescription: Int
 }
 
-@Immutable
 class FaveSong(
     override val favorite: Boolean
 ) : Fave {
@@ -42,7 +40,6 @@ class FaveSong(
     }
 }
 
-@Immutable
 class FaveAlbum(
     override val favorite: Boolean
 ) : Fave {

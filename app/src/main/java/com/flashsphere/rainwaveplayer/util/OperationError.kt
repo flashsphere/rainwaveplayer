@@ -2,11 +2,9 @@ package com.flashsphere.rainwaveplayer.util
 
 import android.content.Context
 import androidx.annotation.IntDef
-import androidx.compose.runtime.Immutable
 import com.flashsphere.rainwaveplayer.R
 import com.flashsphere.rainwaveplayer.model.ResponseResult
 
-@Immutable
 class OperationError(
     @OperationErrorDef val type: Int,
     val message: String? = null,

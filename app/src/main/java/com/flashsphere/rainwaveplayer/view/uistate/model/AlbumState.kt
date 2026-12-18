@@ -1,6 +1,5 @@
 package com.flashsphere.rainwaveplayer.view.uistate.model
 
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -8,7 +7,6 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import com.flashsphere.rainwaveplayer.model.album.Album
 import java.util.Collections
 
-@Immutable
 class AlbumState(
     override val id: Int,
     override val name: String,

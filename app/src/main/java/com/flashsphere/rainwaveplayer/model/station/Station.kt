@@ -1,7 +1,6 @@
 package com.flashsphere.rainwaveplayer.model.station
 
 import android.os.Parcelable
-import androidx.compose.runtime.Immutable
 import kotlinx.parcelize.Parcelize
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
@@ -11,7 +10,6 @@ import kotlinx.serialization.encoding.Encoder
 
 @Serializable
 @Parcelize
-@Immutable
 class Station(
     val id: Int,
     val name: String,

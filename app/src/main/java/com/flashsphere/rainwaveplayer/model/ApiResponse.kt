@@ -1,6 +1,5 @@
 package com.flashsphere.rainwaveplayer.model
 
-import androidx.compose.runtime.Immutable
 import com.flashsphere.rainwaveplayer.util.OperationError
 import com.flashsphere.rainwaveplayer.util.OperationError.Companion.Connectivity
 import com.flashsphere.rainwaveplayer.util.OperationError.Companion.Server
@@ -14,12 +13,10 @@ import java.io.IOException
 sealed interface ApiResponse<out T> {
     data object Loading : ApiResponse<Nothing>
 
-    @Immutable
     class Success<out T>(
         val data: T,
     ) : ApiResponse<T>
 
-    @Immutable
     class Failure(
         val exception: Throwable,
     ) : ApiResponse<Nothing>

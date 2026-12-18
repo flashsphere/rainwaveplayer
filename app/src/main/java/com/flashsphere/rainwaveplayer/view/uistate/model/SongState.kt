@@ -1,13 +1,11 @@
 package com.flashsphere.rainwaveplayer.view.uistate.model
 
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.MutableFloatState
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import com.flashsphere.rainwaveplayer.model.song.Song
 
-@Immutable
 class SongState(
     val id: Int,
     val title: String,

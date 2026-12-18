@@ -1,6 +1,5 @@
 package com.flashsphere.rainwaveplayer.view.uistate.model
 
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import com.flashsphere.rainwaveplayer.model.album.Album
@@ -8,7 +7,6 @@ import com.flashsphere.rainwaveplayer.model.artist.Artist
 import com.flashsphere.rainwaveplayer.model.song.Song
 import com.flashsphere.rainwaveplayer.model.station.Station
 
-@Immutable
 class ArtistState(
     override val id: Int,
     override val name: String,

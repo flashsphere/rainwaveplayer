@@ -1,13 +1,11 @@
 package com.flashsphere.rainwaveplayer.view.uistate.model
 
 import android.content.Context
-import androidx.compose.runtime.Immutable
 import com.flashsphere.rainwaveplayer.R
 import com.flashsphere.rainwaveplayer.model.request.Request
 import java.util.concurrent.TimeUnit
 import kotlin.time.Duration.Companion.milliseconds
 
-@Immutable
 class RequestState(
     val id: Int,
     val title: String,

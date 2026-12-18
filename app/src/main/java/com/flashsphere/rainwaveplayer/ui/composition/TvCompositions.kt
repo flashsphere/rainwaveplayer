@@ -1,7 +1,6 @@
 package com.flashsphere.rainwaveplayer.ui.composition
 
 import android.os.Parcelable
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -33,7 +32,6 @@ data class TvUiSettings(
 }
 
 @Parcelize
-@Immutable
 class LastFocused(
     val tag: String? = null,
     val shouldRequestFocus: Boolean = false,
