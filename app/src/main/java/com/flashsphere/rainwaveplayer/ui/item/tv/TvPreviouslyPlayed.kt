@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import com.flashsphere.rainwaveplayer.R
 import com.flashsphere.rainwaveplayer.ui.composition.LocalUserCredentials
-import com.flashsphere.rainwaveplayer.ui.saveLastFocused
+import com.flashsphere.rainwaveplayer.ui.modifier.tv.saveLastFocused
 import com.flashsphere.rainwaveplayer.util.isLoggedIn
 import com.flashsphere.rainwaveplayer.view.uistate.model.PreviouslyPlayedSongItem
 import com.flashsphere.rainwaveplayer.view.uistate.model.StationInfoSongItem

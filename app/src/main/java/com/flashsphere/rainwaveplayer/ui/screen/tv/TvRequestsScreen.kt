@@ -51,8 +51,8 @@ import com.flashsphere.rainwaveplayer.ui.animation.fadeOut
 import com.flashsphere.rainwaveplayer.ui.composition.LastFocused
 import com.flashsphere.rainwaveplayer.ui.composition.LocalLastFocused
 import com.flashsphere.rainwaveplayer.ui.item.tv.TvRequestSongCard
+import com.flashsphere.rainwaveplayer.ui.modifier.tv.saveLastFocused
 import com.flashsphere.rainwaveplayer.ui.navigation.Navigator
-import com.flashsphere.rainwaveplayer.ui.saveLastFocused
 import com.flashsphere.rainwaveplayer.ui.screen.PreviewTv
 import com.flashsphere.rainwaveplayer.ui.screen.PreviewTvTheme
 import com.flashsphere.rainwaveplayer.ui.screen.requestStateData

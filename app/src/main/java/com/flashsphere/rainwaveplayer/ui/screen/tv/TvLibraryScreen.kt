@@ -36,8 +36,8 @@ import com.flashsphere.rainwaveplayer.model.station.Station
 import com.flashsphere.rainwaveplayer.ui.LibraryType
 import com.flashsphere.rainwaveplayer.ui.composition.LastFocused
 import com.flashsphere.rainwaveplayer.ui.composition.LocalLastFocused
+import com.flashsphere.rainwaveplayer.ui.modifier.tv.saveLastFocused
 import com.flashsphere.rainwaveplayer.ui.navigation.Navigator
-import com.flashsphere.rainwaveplayer.ui.saveLastFocused
 import com.flashsphere.rainwaveplayer.view.viewmodel.LibraryScreenViewModel
 import kotlinx.coroutines.flow.StateFlow
 

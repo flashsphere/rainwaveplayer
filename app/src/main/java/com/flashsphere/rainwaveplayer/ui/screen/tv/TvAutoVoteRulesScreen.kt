@@ -55,7 +55,7 @@ import com.flashsphere.rainwaveplayer.ui.composition.LocalLastFocused
 import com.flashsphere.rainwaveplayer.ui.composition.LocalUiScreenConfig
 import com.flashsphere.rainwaveplayer.ui.item.tv.TvRuleDialog
 import com.flashsphere.rainwaveplayer.ui.item.tv.TvRuleDialogButton
-import com.flashsphere.rainwaveplayer.ui.saveLastFocused
+import com.flashsphere.rainwaveplayer.ui.modifier.tv.saveLastFocused
 import com.flashsphere.rainwaveplayer.ui.screen.PreviewTv
 import com.flashsphere.rainwaveplayer.ui.screen.PreviewTvTheme
 import com.flashsphere.rainwaveplayer.ui.theme.tv.TvAppTheme

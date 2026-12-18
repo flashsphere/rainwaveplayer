@@ -41,9 +41,9 @@ import com.flashsphere.rainwaveplayer.ui.composition.LocalLastFocused
 import com.flashsphere.rainwaveplayer.ui.composition.LocalTvUiSettings
 import com.flashsphere.rainwaveplayer.ui.item.AlbumArt
 import com.flashsphere.rainwaveplayer.ui.item.tv.TvSongListItem
+import com.flashsphere.rainwaveplayer.ui.modifier.tv.saveLastFocused
 import com.flashsphere.rainwaveplayer.ui.navigation.AlbumDetail
 import com.flashsphere.rainwaveplayer.ui.navigation.Navigator
-import com.flashsphere.rainwaveplayer.ui.saveLastFocused
 import com.flashsphere.rainwaveplayer.ui.screen.PreviewTv
 import com.flashsphere.rainwaveplayer.ui.screen.PreviewTvTheme
 import com.flashsphere.rainwaveplayer.ui.screen.RatingHistogram

@@ -47,10 +47,10 @@ import com.flashsphere.rainwaveplayer.ui.item.tv.TvAlbumListItem
 import com.flashsphere.rainwaveplayer.ui.item.tv.TvListItem
 import com.flashsphere.rainwaveplayer.ui.item.tv.TvSongListItem
 import com.flashsphere.rainwaveplayer.ui.itemsSpan
+import com.flashsphere.rainwaveplayer.ui.modifier.tv.saveLastFocused
 import com.flashsphere.rainwaveplayer.ui.navigation.AlbumDetail
 import com.flashsphere.rainwaveplayer.ui.navigation.ArtistDetail
 import com.flashsphere.rainwaveplayer.ui.navigation.Navigator
-import com.flashsphere.rainwaveplayer.ui.saveLastFocused
 import com.flashsphere.rainwaveplayer.ui.screen.PreviewTv
 import com.flashsphere.rainwaveplayer.ui.screen.PreviewTvTheme
 import com.flashsphere.rainwaveplayer.ui.screen.albumStateData

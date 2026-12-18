@@ -48,8 +48,8 @@ import com.flashsphere.rainwaveplayer.model.station.Station
 import com.flashsphere.rainwaveplayer.ui.Fave
 import com.flashsphere.rainwaveplayer.ui.FaveSong
 import com.flashsphere.rainwaveplayer.ui.composition.LocalUserCredentials
+import com.flashsphere.rainwaveplayer.ui.modifier.tv.saveLastFocused
 import com.flashsphere.rainwaveplayer.ui.rating.tv.TvRatingDialog
-import com.flashsphere.rainwaveplayer.ui.saveLastFocused
 import com.flashsphere.rainwaveplayer.ui.screen.PreviewTv
 import com.flashsphere.rainwaveplayer.ui.screen.PreviewTvTheme
 import com.flashsphere.rainwaveplayer.ui.screen.songStateData
