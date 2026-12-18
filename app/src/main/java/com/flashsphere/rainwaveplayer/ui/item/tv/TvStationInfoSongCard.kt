@@ -31,7 +31,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.flashsphere.rainwaveplayer.R
-import com.flashsphere.rainwaveplayer.ui.FaveSong
+import com.flashsphere.rainwaveplayer.ui.Fave
 import com.flashsphere.rainwaveplayer.ui.composition.LocalTvUiSettings
 import com.flashsphere.rainwaveplayer.ui.composition.LocalUiScreenConfig
 import com.flashsphere.rainwaveplayer.ui.rating.tv.TvRatingText
@@ -100,7 +100,7 @@ fun TvStationInfoSongCard(
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (song.favorite.value) {
-                        val fave = FaveSong(song.favorite.value)
+                        val fave = Fave.song(true)
                         Icon(
                             modifier = Modifier.size(14.dp),
                             painter = painterResource(fave.drawable),

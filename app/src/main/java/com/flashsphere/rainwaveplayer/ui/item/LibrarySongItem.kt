@@ -28,7 +28,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import com.flashsphere.rainwaveplayer.R
-import com.flashsphere.rainwaveplayer.ui.FaveSong
+import com.flashsphere.rainwaveplayer.ui.Fave
 import com.flashsphere.rainwaveplayer.ui.Tooltip
 import com.flashsphere.rainwaveplayer.ui.composition.LocalUiScreenConfig
 import com.flashsphere.rainwaveplayer.ui.rating.RatingText
@@ -62,8 +62,6 @@ fun LibrarySongItem(
     onFaveClick: (song: SongState) -> Unit,
     titleContent: @Composable (ColumnScope.() -> Unit),
 ) {
-    val (faveDrawable, faveColor, faveDesc) = FaveSong(song.favorite.value)
-
     val cooldownBgColor = if (song.cool) {
         Modifier.background(colorResource(id = R.color.cooldown_background))
     } else {
@@ -77,6 +75,8 @@ fun LibrarySongItem(
         .clickable(song.requestable && onClick != null, onClick = { onClick?.invoke(song) }),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        val [faveDrawable, faveColor, faveDesc] = Fave.song(song.favorite.value)
+
         Tooltip(stringResource(id = faveDesc)) {
             Box(modifier = Modifier
                 .width(LocalUiScreenConfig.current.listItemLineHeight)

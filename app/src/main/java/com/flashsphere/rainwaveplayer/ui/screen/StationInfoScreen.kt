@@ -88,8 +88,6 @@ import com.flashsphere.rainwaveplayer.ui.AppBarTitleText
 import com.flashsphere.rainwaveplayer.ui.AppError
 import com.flashsphere.rainwaveplayer.ui.AppScaffold
 import com.flashsphere.rainwaveplayer.ui.Fave
-import com.flashsphere.rainwaveplayer.ui.FaveAlbum
-import com.flashsphere.rainwaveplayer.ui.FaveSong
 import com.flashsphere.rainwaveplayer.ui.MenuIcon
 import com.flashsphere.rainwaveplayer.ui.OtherRequestor
 import com.flashsphere.rainwaveplayer.ui.PullToRefreshBox
@@ -643,7 +641,7 @@ private fun StationInfoSong(
             Column(modifier = Modifier.fillMaxWidth().fillMaxHeight()) {
                 Row {
                     if (isLoggedIn) {
-                        FaveIcon(fave = FaveSong(song.favorite.value), onFaveClick = { onFaveSongClick(song, index) })
+                        FaveIcon(fave = Fave.song(song.favorite.value), onFaveClick = { onFaveSongClick(song, index) })
                     } else {
                         Spacer(modifier = Modifier.width(8.dp))
                     }
@@ -654,7 +652,7 @@ private fun StationInfoSong(
                 }
                 Row(modifier = Modifier.padding(top = 8.dp)) {
                     if (isLoggedIn) {
-                        FaveIcon(fave = FaveAlbum(album.favorite.value), onFaveClick = { onFaveAlbumClick(album, index) })
+                        FaveIcon(fave = Fave.album(album.favorite.value), onFaveClick = { onFaveAlbumClick(album, index) })
                     } else {
                         Spacer(modifier = Modifier.width(8.dp))
                     }
@@ -755,7 +753,7 @@ private fun AlbumImage(modifier: Modifier = Modifier, item: StationInfoSongData)
 
 @Composable
 private fun FaveIcon(modifier: Modifier = Modifier, fave: Fave, onFaveClick: () -> Unit) {
-    val (faveDrawable, faveColor, faveDesc) = fave
+    val [faveDrawable, faveColor, faveDesc] = fave
 
     Box(modifier = modifier) {
         Tooltip(stringResource(id = faveDesc)) {

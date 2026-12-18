@@ -25,7 +25,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import com.flashsphere.rainwaveplayer.R
-import com.flashsphere.rainwaveplayer.ui.FaveAlbum
+import com.flashsphere.rainwaveplayer.ui.Fave
 import com.flashsphere.rainwaveplayer.ui.Tooltip
 import com.flashsphere.rainwaveplayer.ui.composition.LocalUiScreenConfig
 import com.flashsphere.rainwaveplayer.ui.rating.RatingText
@@ -43,7 +43,7 @@ fun AlbumItem(
     onClick: (album: AlbumState) -> Unit,
     onFaveClick: (album: AlbumState) -> Unit,
 ) {
-    val (faveDrawable, faveColor, faveDesc) = FaveAlbum(album.favorite.value)
+    val [faveDrawable, faveColor, faveDesc] = Fave.album(album.favorite.value)
 
     val cooldownBgColor = if (album.cool) {
         Modifier.background(colorResource(id = R.color.cooldown_background))

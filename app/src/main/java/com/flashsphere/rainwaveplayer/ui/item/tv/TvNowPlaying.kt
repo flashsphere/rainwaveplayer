@@ -46,7 +46,6 @@ import com.flashsphere.rainwaveplayer.flow.tickerFlow
 import com.flashsphere.rainwaveplayer.model.MediaPlayerStatus
 import com.flashsphere.rainwaveplayer.model.station.Station
 import com.flashsphere.rainwaveplayer.ui.Fave
-import com.flashsphere.rainwaveplayer.ui.FaveSong
 import com.flashsphere.rainwaveplayer.ui.composition.LocalUserCredentials
 import com.flashsphere.rainwaveplayer.ui.modifier.tv.saveLastFocused
 import com.flashsphere.rainwaveplayer.ui.rating.tv.TvRatingDialog
@@ -173,7 +172,7 @@ private fun NowPlayingControls(
                 key("fave_btn") {
                     FaveButton(
                         modifier = Modifier.saveLastFocused("fave_btn"),
-                        fave = FaveSong(song.favorite.value),
+                        fave = Fave.song(song.favorite.value),
                         onClick = { onFaveSongClick(song) }
                     )
                 }
@@ -276,7 +275,7 @@ private fun PlaybackButton(
 
 @Composable
 private fun FaveButton(modifier: Modifier = Modifier, fave: Fave, onClick: () -> Unit) {
-    val (faveDrawable, _, faveDesc) = fave
+    val [faveDrawable, _, faveDesc] = fave
 
     val colors = if (fave.favorite) {
         ButtonDefaults.colors(

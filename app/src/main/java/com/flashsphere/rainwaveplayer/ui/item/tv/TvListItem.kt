@@ -40,7 +40,6 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.flashsphere.rainwaveplayer.R
 import com.flashsphere.rainwaveplayer.ui.Fave
-import com.flashsphere.rainwaveplayer.ui.FaveSong
 import com.flashsphere.rainwaveplayer.ui.rating.tv.TvRatingText
 import com.flashsphere.rainwaveplayer.ui.screen.PreviewTv
 import com.flashsphere.rainwaveplayer.ui.screen.PreviewTvTheme
@@ -220,7 +219,7 @@ fun TvSongListItem(
     Row(modifier = modifier.height(IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically) {
         TvFaveListItem(
             modifier = faveItemModifier.fillMaxHeight(),
-            fave = FaveSong(song.favorite.value),
+            fave = Fave.song(song.favorite.value),
             onClick = onFaveClick,
         )
         ListItem(

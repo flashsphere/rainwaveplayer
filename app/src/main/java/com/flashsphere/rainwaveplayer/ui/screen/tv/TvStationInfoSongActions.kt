@@ -43,8 +43,7 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.flashsphere.rainwaveplayer.R
 import com.flashsphere.rainwaveplayer.model.station.Station
-import com.flashsphere.rainwaveplayer.ui.FaveAlbum
-import com.flashsphere.rainwaveplayer.ui.FaveSong
+import com.flashsphere.rainwaveplayer.ui.Fave
 import com.flashsphere.rainwaveplayer.ui.TvLoading
 import com.flashsphere.rainwaveplayer.ui.composition.LocalTvUiSettings
 import com.flashsphere.rainwaveplayer.ui.item.AlbumArt
@@ -163,7 +162,7 @@ private fun SongInfo(modifier: Modifier = Modifier, item: StationInfoSongItem) {
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (song.favorite.value) {
-                    val fave = FaveSong(song.favorite.value)
+                    val fave = Fave.song(true)
                     Icon(
                         modifier = Modifier.size(14.dp),
                         painter = painterResource(fave.drawable),
@@ -260,7 +259,7 @@ private fun VoteSongAction(modifier: Modifier = Modifier, onClick: () -> Unit) {
 
 @Composable
 private fun FaveSongAction(modifier: Modifier = Modifier, song: SongState, onClick: () -> Unit) {
-    val fave = FaveSong(song.favorite.value)
+    val fave = Fave.song(song.favorite.value)
     TvListItem(
         modifier = modifier,
         onClick = onClick,
@@ -270,7 +269,7 @@ private fun FaveSongAction(modifier: Modifier = Modifier, song: SongState, onCli
 
 @Composable
 private fun FaveAlbumAction(modifier: Modifier = Modifier, album: AlbumState, onClick: () -> Unit) {
-    val fave = FaveAlbum(album.favorite.value)
+    val fave = Fave.album(album.favorite.value)
     TvListItem(
         modifier = modifier,
         onClick = onClick,
